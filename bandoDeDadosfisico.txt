@@ -1,0 +1,170 @@
+
+    **MODELO FISICO DO HOSPITAL**
+  
+    Tabela de Pacientes
+CREATE TABLE Paciente (
+    id_paciente INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    cpf CHAR(11) UNIQUE NOT NULL
+);
+
+    Tabela de Médicos
+CREATE TABLE Medico (
+    id_medico INT PRIMARY KEY AUTO_INCREMENT,
+    crm VARCHAR(20) UNIQUE NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(50)
+);
+
+    Tabela de Consultas 
+CREATE TABLE Consulta (
+    id_consulta INT PRIMARY KEY AUTO_INCREMENT,
+    id_paciente INT,
+    id_medico INT,
+    data_consulta DATETIME,
+    FOREIGN KEY (id_paciente) REFERENCES Paciente(id_paciente),
+    FOREIGN KEY (id_medico) REFERENCES Medico(id_medico)
+);
+
+    Catálogo de Medicamentos
+CREATE TABLE Medicamento (
+    id_medicamento INT PRIMARY KEY AUTO_INCREMENT,
+    nome_generico VARCHAR(100) NOT NULL,
+    fabricante VARCHAR(50),
+    dosagem_padrao VARCHAR(20) 
+);
+
+    Catálogo de Exames Disponíveis
+CREATE TABLE Exame (
+    id_exame INT PRIMARY KEY AUTO_INCREMENT,
+    nome_exame VARCHAR(100) NOT NULL,
+    tipo_exame VARCHAR(50), 
+    instrucoes_preparo TEXT
+);
+
+    Tabela de Ligação: Prescrição (Consulta + Medicamento)
+CREATE TABLE Prescricao (
+    id_prescricao INT PRIMARY KEY AUTO_INCREMENT,
+    id_consulta INT NOT NULL,
+    id_medicamento INT NOT NULL,
+    posologia VARCHAR(255), 
+    FOREIGN KEY (id_consulta) REFERENCES Consulta(id_consulta),
+    FOREIGN KEY (id_medicamento) REFERENCES Medicamento(id_medicamento)
+);
+
+    Tabela de Ligação: Pedido de Exame (Consulta + Exame)
+CREATE TABLE Pedido_Exame (
+    id_pedido INT PRIMARY KEY AUTO_INCREMENT,
+    id_consulta INT NOT NULL,
+    id_exame INT NOT NULL,
+    data_solicitacao DATE,
+    urgente BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (id_consulta) REFERENCES Consulta(id_consulta),
+    FOREIGN KEY (id_exame) REFERENCES Exame(id_exame)
+);
+
+
+        **MODELO FISICO DA ESCOLA**
+
+
+    Departamentos e Professores
+CREATE TABLE Departamento (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    denominacao VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Professor (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    formacao VARCHAR(50),
+    endereco VARCHAR(255),
+    telefone VARCHAR(20),
+    id_departamento INT,
+    FOREIGN KEY (id_departamento) REFERENCES Departamento(codigo)
+);
+
+    Cursos e Alunos
+CREATE TABLE Curso (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    sigla VARCHAR(10)
+);
+
+CREATE TABLE Aluno (
+    matricula INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    endereco VARCHAR(255),
+    telefone VARCHAR(20),
+    filiacao VARCHAR(100),
+    data_nascimento DATE,
+    id_curso INT,
+    FOREIGN KEY (id_curso) REFERENCES Curso(codigo)
+);
+
+    Disciplinas e Relação N:N com Cursos
+CREATE TABLE Disciplina (
+    codigo INT PRIMARY KEY AUTO_INCREMENT,
+    denominacao VARCHAR(100) NOT NULL,
+    sigla VARCHAR(10),
+    ementa TEXT,
+    id_departamento INT,
+    FOREIGN KEY (id_departamento) REFERENCES Departamento(codigo)
+);
+
+CREATE TABLE Grade_Curricular (
+    id_curso INT,
+    id_disciplina INT,
+    PRIMARY KEY (id_curso, id_disciplina),
+    FOREIGN KEY (id_curso) REFERENCES Curso(codigo),
+    FOREIGN KEY (id_disciplina) REFERENCES Disciplina(codigo)
+);
+
+
+    **MODELO FISICO DO FUTBOL**
+
+
+    Informações básicas do Clube e Estádios
+CREATE TABLE Estadio (
+    id_estadio INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100),
+    cidade VARCHAR(50),
+    uf CHAR(2)
+);
+
+CREATE TABLE Jogador (
+    id_jogador INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    num_camisa INT
+);
+
+    Registro da Partida
+CREATE TABLE Jogo (
+    id_jogo INT PRIMARY KEY, 
+    data_jogo DATE,
+    adversario VARCHAR(100),
+    campeonato VARCHAR(100),
+    tecnico VARCHAR(100),
+    id_estadio INT,
+    gols_nosso_time INT DEFAULT 0,
+    gols_adversario INT DEFAULT 0,
+    FOREIGN KEY (id_estadio) REFERENCES Estadio(id_estadio)
+);
+
+    Eventos do Jogo (Gols, Expulsões, etc.)
+CREATE TABLE Evento_Jogo (
+    id_evento INT PRIMARY KEY AUTO_INCREMENT,
+    id_jogo INT,
+    tempo_minuto INT,
+    descricao_ocorrido VARCHAR(255), 
+    FOREIGN KEY (id_jogo) REFERENCES Jogo(id_jogo)
+);
+
+-- Atuação Individual no Jogo
+CREATE TABLE Atuacao_Jogador (
+    id_jogo INT,
+    id_jogador INT,
+    gols_na_partida INT DEFAULT 0,
+    PRIMARY KEY (id_jogo, id_jogador),
+    FOREIGN KEY (id_jogo) REFERENCES Jogo(id_jogo),
+    FOREIGN KEY (id_jogador) REFERENCES Jogador(id_jogador)
+);
