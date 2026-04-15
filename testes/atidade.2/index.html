@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Login</title>
+</head>
+<body>
+
+    <h2>Acessar o Sistema</h2>
+
+    <form action="/login" method="POST">
+        <!-- Campo para usuário (e-mail ou login) -->
+        <div>
+            <label for="usuario">Usuário ou E-mail:</label><br>
+            <input type="text" id="usuario" name="usuario" required placeholder="Digite seu login ou e-mail">
+        </div>
+
+        <br>
+
+        <!-- Campo para senha -->
+        <div>
+            <label for="senha">Senha:</label><br>
+            <input type="password" id="senha" name="senha" required placeholder="Digite sua senha">
+        </div>
+
+        <br>
+
+        <!-- Botão de "Entrar" -->
+        <div>
+            <button type="submit">Entrar</button>
+        </div>
+    </form>
+
+    <br>
+
+    <!-- Link para recuperação de senha -->
+    <div>
+        <a href="/recuperar-senha">Esqueci minha senha</a>
+    </div>
+
+    <br>
+
+    <!-- Opção para o usuário alterar sua senha -->
+    <div>
+        <a href="/alterar-senha">Desejo alterar minha senha</a>
+    </div>
+
+</body>
+</html>

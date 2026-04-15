@@ -1,0 +1,29 @@
+HU 01 - Autenticação de Usuário
+Descrição: Como usuário cadastrado, eu quero realizar o login informando minhas credenciais para acessar as áreas restritas do sistema com segurança.
+
+Critérios de Aceite:
+O sistema deve permitir a identificação via e-mail ou login (nome de usuário).
+O campo de senha deve mascarar os caracteres digitados por segurança.
+O botão "Entrar" só deve ficar habilitado após o preenchimento de ambos os campos.
+Caso as credenciais estejam incorretas, o sistema deve exibir uma mensagem de erro genérica ("Usuário ou senha inválidos").
+Após o sucesso na autenticação, o usuário deve ser redirecionado para a tela inicial (Dashboard).
+
+HU 02 - Recuperação de Senha
+Descrição: Como usuário que esqueceu o acesso, eu quero solicitar a recuperação de senha para redefinir meus dados e voltar a utilizar o sistema.
+
+Critérios de Aceite:
+Deve haver um link visível com o texto "Esqueci minha senha" ou similar na tela de login.
+Ao clicar no link, o usuário deve ser direcionado para uma tela onde informe seu e-mail cadastrado.
+O sistema deve validar se o e-mail existe na base de dados antes de confirmar o envio.
+O sistema deve enviar um e-mail contendo um link único e temporário para a criação de uma nova senha.
+O usuário deve receber uma confirmação na tela de que as instruções foram enviadas para o e-mail informado.
+
+HU 03 - Alteração de Senha (Self-Service)
+Descrição: Como usuário autenticado, eu quero ter a opção de alterar minha senha atual para manter minha conta protegida ou atualizar meus dados de segurança.
+
+Critérios de Aceite:
+O sistema deve disponibilizar uma opção de "Alterar Senha" dentro das configurações de perfil ou menu de conta.
+Para realizar a troca, o usuário deve obrigatoriamente informar a "Senha Atual", a "Nova Senha" e a "Confirmação da Nova Senha".
+A nova senha deve atender aos critérios de complexidade definidos pelo sistema (ex: mínimo de 8 caracteres, letras e números).
+O sistema deve validar se a "Nova Senha" e a "Confirmação" são idênticas.
+Após a alteração, o usuário deve visualizar uma mensagem de sucesso e ser mantido na sessão (ou solicitado a logar novamente, conforme regra de negócio).
