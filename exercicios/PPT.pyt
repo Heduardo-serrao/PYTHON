@@ -29,6 +29,6 @@ if user_choise == "papel":
     resultado = papel
 
 else:
-    print("type a valid choise")
+    print("digite uma opcao valida")
 
 print(resultado)

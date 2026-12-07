@@ -1,10 +1,13 @@
-print("my age: " + (12))
-print(123 + 456)
-print(7 - 3)
-print(3 * 2)
-print(type(6 / 3))
-print(type(6 // 3)) ## duas barras pra deixar o resultado inteiro
+print("my age: "  "12")
+print(123 + 456) ## soma
+print(7 - 3) ## subtração
+print(3 * 2) ## multiplicação
 print(2 ** 2) ## potencia
+print(6 / 3) ## divisao com resultado em casa decimal
+print(6 // 3) ## sem casa decimal
+
+print(type(6 / 3)) ## função pra ver o tipo da variavel
+print(type(6 // 3)) 
 
 ## prioridade em calculo (), **, * and /, + and - 
 

@@ -7,4 +7,3 @@ total_bill = ((float(bill) * (int(tip) / 100) + float(bill)) / int(people_pay))
 total_bill = round(total_bill, 2)
 
 print(f"each person should pay : {total_bill}")
-
