@@ -18,4 +18,4 @@ print(round(bmi))## aredonda 0 < 0.50 > 1
 
 score = 0
 print(f"your score is = {score}") ## o 'f' antes dos " " serve pra trasformar o tipo de dado em uma sting 
-2 % 2 ## divisao, mas a saida será o resultado da divisao
+print(27 % 25) ## divisao, mas a saida será o resto da divisao 
