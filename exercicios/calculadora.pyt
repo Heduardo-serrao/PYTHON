@@ -1,3 +1,5 @@
+## uma calculadora de calcula quanto a gorjeta fica para cada pessoa que comeu
+
 print("welcome to the tip calculator \n")
 bill = input("what was the total bill? ")
 tip = input("how much tip would you like to give? 10, 12, or 15? ")
