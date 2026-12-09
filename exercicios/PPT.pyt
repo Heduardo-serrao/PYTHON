@@ -1,3 +1,5 @@
+## um jogo de pedra, papel ou tesoura "PPT"
+
 import random
 
 machine_choise = random.randint(1,3)
